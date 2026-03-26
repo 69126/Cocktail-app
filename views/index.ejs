@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cocktail App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<script>
+window.onload = function() {
+    document.getElementById("loader").style.display = "none";
+};
+</script>
+<body class="bg-dark text-white">
+<div id="loader">
+    <div class="spinner-border text-warning" role="status"></div>
+</div>
+<nav class="navbar navbar-dark bg-black px-4">
+    <h2>🍹 Cocktail Hub</h2>
+
+    <form class="d-flex" action="/search">
+        <input class="form-control me-2" type="search" name="q" placeholder="Search cocktail">
+        <button class="btn btn-warning">Search</button>
+    </form>
+</nav>
+
+<div class="container mt-4 text-center">
+
+    <h1 class="mb-4">Random Cocktail</h1>
+
+    <div class="card mx-auto p-3 text-white" style="width: 24rem;">
+        <img src="<%= drink.strDrinkThumb %>" class="card-img-top">
+
+        <div class="card-body">
+            <h4><%= drink.strDrink %></h4>
+
+            <h6>🍸 Ingredients:</h6>
+            <ul class="list-group list-group-flush">
+                <% ingredients.forEach(item => { %>
+                    <li class="list-group-item"><%= item %></li>
+                <% }) %>
+            </ul>
+
+            <p class="mt-3"><%= drink.strInstructions %></p>
+
+            <a href="/" class="btn btn-warning">New Drink</a>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/filter?type=Alcoholic" class="btn btn-danger">Alcoholic</a>
+        <a href="/filter?type=Non_Alcoholic" class="btn btn-success">Non-Alcoholic</a>
+    </div>
+
+</div>
+
+</body>
+</html>
